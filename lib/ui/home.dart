@@ -291,9 +291,12 @@ class _StatusRow extends StatelessWidget {
             const SizedBox(width: 10),
             Text('·', style: TextStyle(color: Palette.muted.withValues(alpha: 0.6))),
             const SizedBox(width: 10),
-            Text(
-              fmtDuration(state.session),
-              style: numberStyle(size: 12.5, color: Palette.muted, weight: FontWeight.w500),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                fmtDuration(state.session),
+                style: numberStyle(size: 12.5, color: Palette.muted, weight: FontWeight.w500),
+              ),
             ),
           ],
         ],
@@ -342,11 +345,21 @@ class _StatCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(value, style: numberStyle(size: 17, color: Palette.text)),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(value, style: numberStyle(size: 17, color: Palette.text)),
+          ),
           const SizedBox(height: 2),
-          Text(
-            total,
-            style: numberStyle(size: 11, color: Palette.muted.withValues(alpha: 0.9), weight: FontWeight.w500),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              total,
+              style: numberStyle(
+                size: 11,
+                color: Palette.muted.withValues(alpha: 0.9),
+                weight: FontWeight.w500,
+              ),
+            ),
           ),
           const SizedBox(height: 6),
           Sparkline(values: values, color: color),

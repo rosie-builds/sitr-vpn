@@ -160,12 +160,15 @@ class _ImportSheetState extends State<ImportSheet> {
                 ),
               ),
               const SizedBox(height: 16),
-              TextField(
+              // The config is code: force LTR so the placeholder and the text are not
+              // reordered by the surrounding RTL layout.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: TextField(
                 controller: _config,
                 onChanged: (_) => _revalidate(),
                 minLines: 6,
                 maxLines: 9,
-                textDirection: TextDirection.ltr,
                 style: TextStyle(
                   fontFamily: 'Grotesk',
                   fontSize: 11.5,
@@ -201,6 +204,7 @@ class _ImportSheetState extends State<ImportSheet> {
                     borderRadius: BorderRadius.circular(18),
                     borderSide: BorderSide(color: Palette.mint.withValues(alpha: 0.7)),
                   ),
+                ),
                 ),
               ),
               const SizedBox(height: 10),

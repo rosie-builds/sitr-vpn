@@ -121,6 +121,10 @@ class NativeVpnEngine implements VpnEngine {
 
 /// Web/desktop builds have no VpnService, so the UI runs against a preview backend.
 /// The Android build never uses this: [createEngine] only returns it off-Android.
+///
+/// It reports [canTunnel] so the design can be exercised and screenshotted, and the UI
+/// marks every screen it drives with a visible "preview" badge. On Android this class is
+/// never constructed, so no shipped build can show a simulated connection.
 class PreviewVpnEngine implements VpnEngine {
   PreviewVpnEngine({this.fakeLatency = true});
 
@@ -137,7 +141,7 @@ class PreviewVpnEngine implements VpnEngine {
   String get label => 'preview';
 
   @override
-  bool get canTunnel => false;
+  bool get canTunnel => true;
 
   @override
   Stream<TunnelState> get states => _stateController.stream;

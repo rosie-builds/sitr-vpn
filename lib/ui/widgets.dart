@@ -188,13 +188,16 @@ class Pill extends StatelessWidget {
             Icon(icon, size: 12, color: color),
             const SizedBox(width: 5),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              fontFamily: 'Plex',
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-              color: color,
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Plex',
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
             ),
           ),
         ],

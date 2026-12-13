@@ -37,7 +37,7 @@ class AppState extends ChangeNotifier {
   StreamSubscription<TunnelState>? _sub;
 
   bool get ready => _ready;
-  bool get isPreview => !engine.canTunnel;
+  bool get isPreview => engine is PreviewVpnEngine;
   bool get connected => state == TunnelState.up;
   bool get busy => state == TunnelState.connecting || state == TunnelState.disconnecting;
   S get s => S(ar);
@@ -64,7 +64,7 @@ class AppState extends ChangeNotifier {
     autoConnect = await store.loadAutoConnect();
     profiles = await store.loadProfiles();
     activeId = await store.loadActiveId();
-    if (profiles.isEmpty && !engine.canTunnel) {
+    if (profiles.isEmpty && engine is PreviewVpnEngine) {
       // Preview builds only: a design needs servers on screen. Android starts empty.
       profiles = demoProfiles();
     }
@@ -197,6 +197,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> refreshLatency() async {
     if (profiles.isEmpty) return;
+    if (engine is PreviewVpnEngine) return; // no raw sockets in a browser
     final updated = <VpnProfile>[];
     for (final profile in profiles) {
       final ms = await probeLatency(profile.endpointHost, profile.endpointPort);

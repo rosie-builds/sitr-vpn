@@ -19,8 +19,8 @@ Address = 10.8.0.2/32
 DNS = 1.1.1.1, 1.0.0.1
 
 [Peer]
-PublicKey = +2X2c6e9naYonwPUhxAPCTDhPZkHx3ZTcJfXMoQ7o0s=
-PresharedKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PublicKey = AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=
+PresharedKey = AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=
 Endpoint = de1.sitr.example.com:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
@@ -35,13 +35,13 @@ PersistentKeepalive = 25
     dns: '1.1.1.1, 1.0.0.1',
     latencyMs: 42,
     config: '''[Interface]
-PrivateKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PrivateKey = AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM=
 Address = 10.8.0.3/32
 DNS = 1.1.1.1, 1.0.0.1
 
 [Peer]
-PublicKey = HiI/tBkCD3fMfC2ujzBygjD8u8Qha6RiHWVr/TYARd0=
-PresharedKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PublicKey = BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ=
+PresharedKey = BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU=
 Endpoint = nl1.sitr.example.com:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
@@ -56,13 +56,13 @@ PersistentKeepalive = 25
     dns: '1.1.1.1, 1.0.0.1',
     latencyMs: 67,
     config: '''[Interface]
-PrivateKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PrivateKey = BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY=
 Address = 10.8.0.4/32
 DNS = 1.1.1.1, 1.0.0.1
 
 [Peer]
-PublicKey = vaHwjTKv82Phe5oUawwaGwmD9kE9vbRkQWvS55h9S4U=
-PresharedKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PublicKey = BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=
+PresharedKey = CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=
 Endpoint = tr1.sitr.example.com:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
@@ -77,13 +77,13 @@ PersistentKeepalive = 25
     dns: '1.1.1.1, 1.0.0.1',
     latencyMs: 95,
     config: '''[Interface]
-PrivateKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PrivateKey = CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=
 Address = 10.8.0.5/32
 DNS = 1.1.1.1, 1.0.0.1
 
 [Peer]
-PublicKey = exG7T1Ei/xITc4tevAvm77y8tCHL9upXWhWveeYT39s=
-PresharedKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PublicKey = CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo=
+PresharedKey = CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws=
 Endpoint = ae1.sitr.example.com:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25

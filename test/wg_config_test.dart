@@ -7,8 +7,8 @@ Address = 10.8.0.2/32
 DNS = 1.1.1.1, 1.0.0.1
 
 [Peer]
-PublicKey = +2X2c6e9naYonwPUhxAPCTDhPZkHx3ZTcJfXMoQ7o0s=
-PresharedKey = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+PublicKey = AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=
+PresharedKey = AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=
 Endpoint = de1.example.com:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
@@ -43,7 +43,7 @@ void main() {
   });
 
   test('rejects a key that is not 44 base64 characters', () {
-    final broken = _sample.replaceFirst('PublicKey = +2X2c6e9naYonwPUhxAPCTDhPZkHx3ZTcJfXMoQ7o0s=', 'PublicKey = short');
+    final broken = _sample.replaceFirst('PublicKey = AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=', 'PublicKey = short');
     expect(WgConfig.parse(broken).problem, ConfigProblem.badKey);
   });
 
