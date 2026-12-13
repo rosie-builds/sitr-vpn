@@ -90,12 +90,12 @@ jobs:
       - name: Name the artifact
         run: |
           mkdir -p out
-          cp build/app/outputs/flutter-apk/app-release.apk out/sitr-arm64-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "out/sitr-${GITHUB_REF_NAME}-arm64.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: sitr-arm64-release
-          path: out/sitr-arm64-release.apk
+          path: out/sitr-*-arm64.apk
           if-no-files-found: error
 
       - name: Publish release
@@ -103,5 +103,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: سِتر ${{ github.ref_name }}
-          files: out/sitr-arm64-release.apk
+          files: out/sitr-*-arm64.apk
           generate_release_notes: true
