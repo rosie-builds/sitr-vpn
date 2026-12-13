@@ -1,0 +1,107 @@
+name: Android release
+
+# Builds a signed arm64 release APK and attaches it to a GitHub Release.
+#   - push a tag like v1.0.0  -> build + publish the release
+#   - run manually            -> build + keep the APK as a workflow artifact
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.35.5'
+          cache: true
+
+      # The committed gradle.properties is tuned for a 2 GB build box.
+      # Runners have more memory, so give Gradle room and keep the build quick.
+      - name: Widen Gradle memory for the runner
+        run: |
+          cat > android/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          android.useAndroidX=true
+          android.enableJetifier=false
+          EOF
+
+      - name: Dependencies
+        run: flutter pub get
+
+      # Deprecation noise from a moving SDK must not fail the build.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Test
+        run: flutter test
+
+      # Sign with the four ANDROID_* secrets when they exist. Without them the build
+      # generates a throwaway key so a release APK is still produced and installable.
+      - name: Configure signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          cd android
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.jks
+            cat > key.properties <<EOF
+          storePassword=$STORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=release.jks
+          EOF
+            echo "Signing with the repository keystore."
+          else
+            keytool -genkeypair -v -keystore app/release.jks -alias sitr \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass sitr-ci-throwaway -keypass sitr-ci-throwaway \
+              -dname "CN=Sitr VPN (CI throwaway), O=Sitr, C=EG"
+            cat > key.properties <<EOF
+          storePassword=sitr-ci-throwaway
+          keyPassword=sitr-ci-throwaway
+          keyAlias=sitr
+          storeFile=release.jks
+          EOF
+            echo "::warning::No ANDROID_* secrets set - signed with a throwaway key."
+          fi
+
+      - name: Build signed arm64 release APK
+        run: flutter build apk --release --target-platform android-arm64
+
+      - name: Name the artifact
+        run: |
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk out/sitr-arm64-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitr-arm64-release
+          path: out/sitr-arm64-release.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: سِتر ${{ github.ref_name }}
+          files: out/sitr-arm64-release.apk
+          generate_release_notes: true
